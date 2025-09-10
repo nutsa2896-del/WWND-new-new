@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>WWND</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- iOS PWA Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="WWND">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    
+    <!-- Android PWA Support -->
+    <meta name="theme-color" content="#667eea">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="styles.css" as="style">
+    <link rel="preload" href="app.js" as="script">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <!-- PWA Install Banner -->
+        <div id="install-banner" class="install-banner hidden">
+            <div class="install-content">
+                <span>📱 Install WWND for better experience</span>
+                <button id="install-btn" class="install-button">Install</button>
+                <button id="dismiss-btn" class="dismiss-button">×</button>
+            </div>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="screen loading-screen">
+            <div class="loading-content">
+                <div class="app-logo">WWND</div>
+                <div class="loading-spinner"></div>
+                <div class="loading-text">Loading...</div>
+            </div>
+        </div>
+
+        <!-- Home Screen -->
+        <div id="home-screen" class="screen" data-screen="home">
+            <div class="screen-content">
+                <header class="app-header">
+                    <h1 class="app-title">WWND</h1>
+                    <p class="app-subtitle">What Would Nutsa Do</p>
+                </header>
+                
+                <main class="home-main">
+                    <div class="action-buttons">
+                        <button class="action-btn primary" data-action="yesno">
+                            <span class="btn-icon">✓✗</span>
+                            <span class="btn-text">YES / NO</span>
+                            <span class="btn-subtitle">Quick decision</span>
+                        </button>
+                        
+                        <button class="action-btn secondary" data-action="multiple">
+                            <span class="btn-icon">💖</span>
+                            <span class="btn-text">Multiple Options</span>
+                            <span class="btn-subtitle">Choose from 2-6</span>
+                        </button>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+        <!-- Yes/No Screen -->
+        <div id="yesno-screen" class="screen" data-screen="yesno">
+            <div class="screen-content">
+                <header class="screen-header">
+                    <button class="back-btn" data-action="back">
+                        <span class="back-icon">←</span>
+                    </button>
+                    <h2 class="screen-title">YES / NO</h2>
+                </header>
+                
+                <main class="yesno-main">
+                    <div class="question-container">
+                        <div class="question-mark">?</div>
+                    </div>
+                    
+                    <div class="decision-area">
+                        <button class="decision-btn" id="yesno-btn" data-action="spin-yesno">
+                            <span class="decision-text" id="yesno-text">Tap to decide</span>
+                        </button>
+                        <div class="result-message" id="yesno-result"></div>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+        <!-- Multiple Options Screen -->
+        <div id="multiple-screen" class="screen" data-screen="multiple">
+            <div class="screen-content">
+                <header class="screen-header">
+                    <button class="back-btn" data-action="back">
+                        <span class="back-icon">←</span>
+                    </button>
+                    <h2 class="screen-title">Multiple Options</h2>
+                </header>
+                
+                <!-- Heart Selection View -->
+                <div id="heart-selection" class="view active">
+                    <main class="hearts-main">
+                        <div class="selection-title">Choose number of options</div>
+                        <div class="hearts-grid">
+                            <div class="heart-row">
+                                <button class="heart-btn" data-count="2">
+                                    <span class="heart-number">2</span>
+                                </button>
+                                <button class="heart-btn" data-count="3">
+                                    <span class="heart-number">3</span>
+                                </button>
+                            </div>
+                            <div class="heart-row">
+                                <button class="heart-btn" data-count="4">
+                                    <span class="heart-number">4</span>
+                                </button>
+                                <button class="heart-btn" data-count="5">
+                                    <span class="heart-number">5</span>
+                                </button>
+                            </div>
+                            <div class="heart-row single">
+                                <button class="heart-btn" data-count="6">
+                                    <span class="heart-number">6</span>
+                                </button>
+                            </div>
+                        </div>
+                    </main>
+                </div>
+                
+                <!-- Game View -->
+                <div id="multiple-game" class="view">
+                    <main class="game-main">
+                        <div class="game-info">
+                            <span id="options-range">Options: 1 to 2</span>
+                        </div>
+                        
+                        <div class="game-area">
+                            <button class="game-btn" id="multiple-btn" data-action="spin-multiple">
+                                <span class="game-text" id="multiple-text">Tap to choose</span>
+                            </button>
+                            
+                            <button class="change-btn" data-action="change-options">
+                                Choose Different Number
+                            </button>
+                        </div>
+                    </main>
+                </div>
+            </div>
+        </div>
+
+        <!-- Offline Indicator -->
+        <div id="offline-indicator" class="offline-indicator hidden">
+            <span class="offline-text">📡 You're offline</span>
+        </div>
+    </div>
+
+    <!-- PWA Scripts -->
+    <script src="app.js" defer></script>
+</body>
+</html>
